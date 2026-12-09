@@ -32,7 +32,7 @@
 
 The project primarily targets **OnePlus PLK110**, previously verified on **Android 16 / ColorOS 16**. Recent feature and compatibility testing is based on **Android 17 / ColorOS 17**. It relies on private Android and ColorOS behavior, so **other devices, ROM versions, and vendor launchers require adaptation**.
 
-**Stable channel: 2.2.1.** Development builds are maintained on [beta](https://github.com/lujinxin/NeXtep/tree/beta); published APKs are available from GitHub Releases.
+**Stable channel: 2.2.2.** Development builds are maintained on [beta](https://github.com/lujinxin/NeXtep/tree/beta); published APKs are available from GitHub Releases.
 
 [Download and release notes](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [Demo video on Bilibili](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
@@ -65,7 +65,7 @@ The project primarily targets **OnePlus PLK110**, previously verified on **Andro
 
 Moving a slot app to the background frees the slot while retaining its task and leaving the main window unchanged. Opening an app from the launcher when it already occupies a slot exchanges it with the main window.
 
-The optional **Park the previous main app when switching** setting moves the previous main app into an empty slot when switching from the app strip. If no empty slot is available, the app switch proceeds normally. It is disabled by default.
+The optional **Minimize the main-window app when switching from the top bar** setting moves the previous main app into an empty slot when switching from the app strip. If all slots are occupied, the previous app moves to the background. It is disabled by default.
 
 #### Recent tasks
 
@@ -79,6 +79,7 @@ Drag text, images, or files from the main app onto an occupied slot to open the 
 
 #### App strip and cloned apps
 
+- **App search:** tap the fixed magnifying glass to find launchable apps by name or package name. The search button can be hidden in **Settings → App strip**.
 - **Automatic ordering:** arrange app shortcuts by recent usage; this is the default mode.
 - **Manual ordering:** choose up to **36 apps**, remove shortcuts, and long-press selected entries to reorder them.
 - **System app clones:** show cloned apps in the app strip and manual selection list, with clone labels to distinguish them from the original apps.
@@ -91,22 +92,20 @@ Drag text, images, or files from the main app onto an occupied slot to open the 
 
 These exclusions apply to the four-finger gesture. Other workspace entry points remain available.
 
-#### Workspace monitoring
+#### Top functions and workspace monitoring
 
-In **Settings → Top content → Workspace monitoring**, choose up to nine of 42 readings and use **Restore defaults** to reset the grid. The defaults cover upload and download speed, free storage, memory usage, CPU and GPU frequency and usage, and battery temperature. Other options include Wi-Fi link rates, cellular signal, cumulative traffic, screen brightness, processor temperatures, and battery cycle count. Availability varies by device and connection.
+In **Settings → Top functions**, enable monitoring, media controls, or the jump game independently. Drag the handles to reorder them, then swipe up or down in the workspace header to cycle through the enabled pages. The media controls show artwork and track details and provide previous, play/pause, and next actions when the media session supports them.
+
+When monitoring is enabled, open **Workspace monitoring** under **Top functions**, choose up to nine of 42 readings and use **Restore defaults** to reset the grid. The defaults cover upload and download speed, free storage, memory usage, CPU and GPU frequency and usage, and battery temperature. Other options include Wi-Fi link rates, cellular signal, cumulative traffic, screen brightness, processor temperatures, and battery cycle count. Availability varies by device and connection.
 
 The panel retains readings across screen lock and refreshes transfer rates shortly after unlock.
-
-#### Jump game
-
-Swipe up or down on the monitoring grid to switch to the jump game. Tap to jump over app icons. The spring scenery scrolls as you play, and the game saves your best score.
 
 #### Control-area video
 
 The control area has **Tasks**, **Controls**, and **Video** pages. Supported floating video windows are detected and displayed automatically, with playback remaining in the source app. The supported sources are system picture-in-picture (PiP) and eligible app-provided floating video windows; OEM freeform windows and secure/protected video are not generally supported.
 
 1. Start playback in the source app and enable system PiP or the app's own floating video window.
-2. Open the workspace. A supported floating window automatically moves into the **Video** page.
+2. Open the workspace. With **Automatically capture floating video** enabled, a supported floating window moves into the **Video** page.
 3. Swipe left or right across the control area to switch between **Controls** and **Video**. If the window remains outside, use the video shortcut on **Controls** or tap **Show video here** on **Video**.
 
 Tap the embedded video to show compact glass controls. They hide automatically after a short delay.
@@ -115,7 +114,7 @@ Tap the embedded video to show compact glass controls. They hide automatically a
 |---------|----------|
 | Play / pause | Use the source app's media session or an available native player control. Availability depends on the player. |
 | Seek | Drag the progress slider when the player reports duration, playback position, and seek support. |
-| Open full-screen player | Use the player’s full-screen action when available. |
+| Return to playback in app | Open the original player through its native return action or expand system PiP. The button appears when a supported action is available. |
 | Show full picture / Fill area | Default to uniform scaling with the complete picture centered in both axes. Choose fill explicitly to crop the edges and cover the area. |
 | Return to floating window | Restore the original native window. The return shortcut on **Controls** provides the same action. |
 | Close | Request the source player's own close action when available. |
@@ -147,7 +146,7 @@ The control area and slot backgrounds use the wallpaper, including adaptations f
 
 | Setting | Options and behavior |
 |---------|----------------------|
-| Top content | NeXtep icon, time, date and weekday, blank, or custom text. The default is the icon; mode changes take effect immediately. |
+| Top display content | NeXtep icon, time, date and weekday, blank, or custom text. The default is the icon; mode changes take effect immediately. |
 | Clock seconds | Optional, disabled by default; the switch appears beside the time option. |
 | Custom text | The editor appears in custom-text mode. Drafts are remembered when switching modes; tap **Save text** to apply edits. |
 | Looping text | Disabled by default. Enable continuous scrolling for both short and long text; otherwise text is centered and overflow is ellipsized. Scrolling pauses while the workspace is hidden. |
@@ -229,7 +228,8 @@ These switches are on the **Settings** page; appearance and app ordering are des
 | Four-finger gesture | On | Pinch four fingers together to enter and spread them apart to exit. |
 | Block gestures in games | On | Suspend four-finger gestures when a recognized game is in the foreground or a slot. App blacklist exclusions can be configured separately. |
 | Swipe slot apps to the background | On | Enable or disable outward swipe dismissal. Dragging a slot to the control area remains available. |
-| Park the previous main app when switching | Off | Move the previous main app into an empty slot when switching from the app strip; switch normally if none is available. |
+| Minimize the main-window app when switching from the top bar | Off | Move the previous app into an empty slot, or send it to the background if all slots are occupied. |
+| Automatically capture floating video | On | Show supported floating video windows on the Video page. Turn this off to capture manually. |
 | Navigation-button adaptation | Off | Enable for three-button navigation and disable for gesture navigation. Toggle again after changing the system navigation mode. |
 | Block system drag suggestions in the workspace | On | Prevent ColorOS from taking over supported content drags inside the workspace. |
 | Return to the source app after sharing | On | Restore the source app in the main window when the share flow ends. |
@@ -272,7 +272,7 @@ Copyright 2026 lujinxin.
 
 本项目主要适配**一加 PLK110**，此前已在 **Android 16 / ColorOS 16** 上验证，近期功能与兼容性验证基于 **Android 17 / ColorOS 17**。项目依赖 Android 和 ColorOS 的私有行为，因此**其他设备、系统版本和厂商桌面需要经过适配**。
 
-**正式分支：2.2.1。** 测试版源码位于 [beta](https://github.com/lujinxin/NeXtep/tree/beta)，已发布的 APK 可从 GitHub Releases 获取。
+**正式分支：2.2.2。** 测试版源码位于 [beta](https://github.com/lujinxin/NeXtep/tree/beta)，已发布的 APK 可从 GitHub Releases 获取。
 
 [下载与更新记录](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [哔哩哔哩演示视频](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
@@ -301,11 +301,11 @@ Copyright 2026 lujinxin.
 | 在主窗口打开应用 | 点击顶部 App 栏中的应用图标。 |
 | 从 App 栏加入小窗 | 长按应用图标，拖到目标小窗后松手。 |
 | 横滑移到后台 | 在小窗上直接向屏幕外侧滑动：左侧小窗向左滑，右侧小窗向右滑，无需长按；可在设置中关闭。 |
-| 拖动移到后台 | 长按小窗并拖到控制区，看到**“松手移到后台”**后释放；关闭横滑退后台后仍可使用。 |
+| 拖动移到后台 | 长按小窗并拖到控制区，看到<strong>“松手移到后台”</strong>后释放；关闭横滑退后台后仍可使用。 |
 
 移到后台会释放小窗位置，同时保留应用任务，当前主窗口保持原样。从桌面再次打开已在小窗中的应用时，会与主窗口交换。
 
-可选的**“顶栏切换时缩小原应用”**功能，会在点击顶部 App 栏切换应用时，将原主窗口应用放入空小窗；没有空位时正常切换。此功能默认关闭。
+可选的<strong>“顶栏切换时缩小主窗应用到小窗”</strong>功能，会在点击顶部 App 栏切换应用时，将原主窗口应用放入空小窗；没有空位时移入后台。此功能默认关闭。
 
 #### 最近任务
 
@@ -319,6 +319,7 @@ Copyright 2026 lujinxin.
 
 #### App 栏与系统分身
 
+- **应用搜索**：点击 App 栏开头固定的放大镜，可按应用名或包名查找可启动的应用。可在「设置 → App 栏」关闭搜索入口。
 - **自动排序**：按最近使用情况排列应用快捷方式，默认使用此模式。
 - **手动排序**：最多选择 **36 个应用**，支持移除快捷方式，并长按已选项目拖动调整顺序。
 - **系统分身应用**：分身应用可出现在 App 栏和手动选择列表中，通过分身标记与原应用区分。
@@ -331,23 +332,21 @@ Copyright 2026 lujinxin.
 
 这些排除设置仅影响四指手势，其他工作区入口仍可使用。
 
-#### 工作区监测
+#### 顶部功能区与工作区监测
 
-在 **设置 → 顶部内容 → 工作区监测**中，可从 42 项指标中选择最多 9 项，也可一键恢复默认。默认显示上下行网速、剩余存储、内存占用率、CPU／GPU 频率与占用率，以及电池温度。还可选 Wi-Fi 协商速率、蜂窝信号、累计流量、屏幕亮度、处理器温度、电池循环次数等，具体读数取决于设备和连接状态。
+在「设置 → 顶部功能区」可独立勾选监测信息、媒体控制条和小游戏，也可拖动把手调整顺序。上下滑动工作区顶部，按保存的顺序切换已启用的页面。媒体控制条显示封面和歌曲信息，并在媒体会话支持时提供上一首、播放 / 暂停和下一首。
+
+勾选监测信息后，在下方「工作区监测」中，可从 42 项指标中选择最多 9 项，也可一键恢复默认。默认显示上下行网速、剩余存储、内存占用率、CPU/GPU 频率与占用率，以及电池温度。还可选 Wi-Fi 协商速率、蜂窝信号、累计流量、屏幕亮度、处理器温度、电池循环次数等，具体读数取决于设备和连接状态。
 
 锁屏时面板保留已有读数，解锁后快速补采网速。
-
-#### 图标跳跃小游戏
-
-在顶部监测面板上下滑动即可切换到小游戏。轻点画面，控制 NeXtep 图标越过应用图标障碍。春日风景会随游戏滚动，最高分会自动保存。
 
 #### 控制区视频
 
 控制区包含「任务」「功能」和「视频」三页，可自动识别并接入支持的悬浮视频小窗，播放仍由来源应用负责。接入来源包括系统画中画（PiP）和符合条件的应用自带视频悬浮窗；厂商自由小窗和安全/受保护视频不属于通用支持范围。
 
 1. 先在来源应用中播放视频，并开启系统画中画或应用自己的悬浮小窗。
-2. 打开工作区，支持的悬浮小窗会自动接入**“视频”**页。
-3. 在控制区左右滑动，切换**“功能”**页与**“视频”**页。如果小窗仍在外部，可点击功能页的视频快捷按钮，或在视频页点击**“在此显示视频”**。
+2. 打开工作区。开启「自动捕获视频小窗」时，支持的悬浮小窗会自动接入「视频」页。
+3. 在控制区左右滑动，切换<strong>“功能”</strong>页与<strong>“视频”</strong>页。如果小窗仍在外部，可点击功能页的视频快捷按钮，或在视频页点击<strong>“在此显示视频”</strong>。
 
 轻点已接入的视频可显示紧凑的玻璃控制按钮，短暂延迟后自动隐藏。
 
@@ -355,7 +354,7 @@ Copyright 2026 lujinxin.
 |------|------|
 | 播放/暂停 | 使用来源应用的媒体会话或可用的原生播放控件，是否可用取决于播放器。 |
 | 播放进度 | 播放器提供时长、播放位置和跳转能力时，可拖动进度条。 |
-| 全屏播放器 | 播放器支持时，可打开来源应用的全屏播放器。 |
+| 返回 App 内播放 | 调用来源播放器的原生返回动作，或展开系统画中画。支持相应动作时显示按钮。 |
 | 完整显示/铺满 | 默认等比缩放，在两个方向上居中显示完整画面；手动选择铺满时裁切边缘以覆盖播放区域。 |
 | 返回原小窗 | 恢复原来的原生悬浮窗，功能页的返回快捷按钮提供相同操作。 |
 | 关闭 | 在可用时，请求来源播放器自身执行关闭操作。 |
@@ -387,9 +386,9 @@ Copyright 2026 lujinxin.
 
 | 设置项 | 选项与行为 |
 |--------|------------|
-| 顶部内容 | NeXtep 图标、时间、日期＋星期、留空、自定义文本；默认显示图标，切换选项即时生效。 |
+| 顶部显示内容 | NeXtep 图标、时间、日期＋星期、留空、自定义文本；默认显示图标，切换选项即时生效。 |
 | 显示秒 | 默认关闭，开关位于时间选项右侧。 |
-| 自定义文本 | 选择自定义文本时显示编辑框；切换模式会保留草稿，编辑后点击**“保存文本”**生效。 |
+| 自定义文本 | 选择自定义文本时显示编辑框；切换模式会保留草稿，编辑后点击<strong>“保存文本”</strong>生效。 |
 | 循环滚动文字 | 默认关闭；开启后短文本与长文本均循环滚动，关闭时居中显示，超长部分省略；工作区隐藏时暂停滚动。 |
 | 字体 | 搜索、预览并选择本机已安装字体，也可使用通用字体；系统默认跟随手机的字体设置。 |
 | 字号与粗体 | 字号范围 **10–28 sp**，默认 **16 sp**，支持粗体和输入预览。 |
@@ -461,7 +460,7 @@ settings get global nextep_workspace_active_v1
 
 ### 行为开关
 
-以下开关均位于**“设置”**页，外观和 App 排列选项见上方功能说明。
+以下开关均位于<strong>“设置”</strong>页，外观和 App 排列选项见上方功能说明。
 
 | 设置项 | 默认值 | 行为 |
 |--------|--------|------|
@@ -469,7 +468,8 @@ settings get global nextep_workspace_active_v1
 | 四指手势 | 开启 | 四指捏合进入，四指张开退出。 |
 | 游戏中屏蔽手势 | 开启 | 系统识别的游戏处于前台或小窗时暂停四指手势，应用黑名单可单独配置。 |
 | 小窗 App 横滑退到后台 | 开启 | 控制向外侧滑动移入后台；关闭后仍可拖到控制区移入后台。 |
-| 顶栏切换时缩小原应用 | 关闭 | 从顶栏切换应用时，将原主窗口应用移入空小窗；没有空位时正常切换。 |
+| 顶栏切换时缩小主窗应用到小窗 | 关闭 | 从顶栏切换应用时，将原主窗口应用移入空小窗，没有空位时移入后台。 |
+| 自动捕获视频小窗 | 开启 | 自动在视频页显示支持的悬浮视频小窗，关闭后可手动捕获。 |
 | 虚拟按键适配 | 关闭 | 三键导航时开启，手势导航时关闭；更改系统导航方式后，重新开关一次。 |
 | 工作区内屏蔽系统拖拽推荐 | 开启 | 防止系统推荐栏接管工作区内支持的内容拖拽。 |
 | 分享后返回原应用 | 开启 | 分享流程结束后，将原应用换回主窗口。 |
