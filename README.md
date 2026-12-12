@@ -32,7 +32,7 @@
 
 The project primarily targets **OnePlus PLK110**, previously verified on **Android 16 / ColorOS 16**. Recent feature and compatibility testing is based on **Android 17 / ColorOS 17**. It relies on private Android and ColorOS behavior, so **other devices, ROM versions, and vendor launchers require adaptation**.
 
-**Stable channel: 2.2.2.** Development builds are maintained on [beta](https://github.com/lujinxin/NeXtep/tree/beta); published APKs are available from GitHub Releases.
+**Stable channel: 2.3.0.** Development builds are maintained on [beta](https://github.com/lujinxin/NeXtep/tree/beta); published APKs are available from GitHub Releases.
 
 [Download and release notes](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [Demo video on Bilibili](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
@@ -44,7 +44,7 @@ The project primarily targets **OnePlus PLK110**, previously verified on **Andro
 
 - **Stock launcher:** keeps the ColorOS launcher without registering a replacement HOME app, with adaptations for launcher shortcut menus, desktop search, and the assistant panel.
 - **One main window and three live slots:** keep several app tasks visible together and move whole tasks between the main window and slots.
-- **Left and right layouts:** switch the slot sidebar using the layout buttons in the control area.
+- **Left and right layouts** — Tap either half of the translucent switch to move the sidebar. The slider shows the selected side, and the exit arrow follows it. Both layout buttons, Settings and Exit respond to a press with a slight change in size.
 - **Portrait and both landscape orientations:** keep the control area and three slots in their layout relative to the phone while the main app follows system rotation. The embedded video can follow the screen direction independently, without moving the control area or rebuilding the slot layout.
 - **Navigation-button adaptation:** optionally fit the main window and slots around the system navigation bar. Enable it for three-button navigation and disable it for gesture navigation; after changing the system navigation mode, toggle the option again.
 - **Task retention:** restore eligible slot tasks that remain in the system when closing and reopening the workspace. Locking pauses slot output; unlocking restores the workspace with its tasks.
@@ -70,7 +70,7 @@ The optional **Minimize the main-window app when switching from the top bar** se
 #### Recent tasks
 
 - Swipe right from **Controls** to open **Tasks**. Tap a card to restore it in the main window, or long-press and drag it into a slot.
-- Swipe up on a card to close it. Swipe down to toggle its ColorOS background lock.
+- Swipe up on a card to close the app or down to toggle its ColorOS background lock. A lock icon marks apps that will stay open when you clear recent tasks.
 - Swipe up with two fingers to clear background tasks. Locked tasks and apps in use in the workspace are preserved.
 
 #### Cross-window sharing
@@ -79,7 +79,7 @@ Drag text, images, or files from the main app onto an occupied slot to open the 
 
 #### App strip and cloned apps
 
-- **App search:** tap the fixed magnifying glass to find launchable apps by name or package name. The search button can be hidden in **Settings → App strip**.
+- **App search** — Tap the magnifying glass to expand the search field and bring up the keyboard. As the field opens, icons shift and app names fade in. Search by app name or package name. Tap the close button to collapse the field. Hide the shortcut in **Settings → App strip**.
 - **Automatic ordering:** arrange app shortcuts by recent usage; this is the default mode.
 - **Manual ordering:** choose up to **36 apps**, remove shortcuts, and long-press selected entries to reorder them.
 - **System app clones:** show cloned apps in the app strip and manual selection list, with clone labels to distinguish them from the original apps.
@@ -114,7 +114,7 @@ Tap the embedded video to show compact glass controls. They hide automatically a
 |---------|----------|
 | Play / pause | Use the source app's media session or an available native player control. Availability depends on the player. |
 | Seek | Drag the progress slider when the player reports duration, playback position, and seek support. |
-| Return to playback in app | Open the original player through its native return action or expand system PiP. The button appears when a supported action is available. |
+| Return to playback in app | Return to the original player or expand system PiP. For supported Bilibili mini-players, this reopens the current video or live room. The button appears when the player provides a return action. |
 | Show full picture / Fill area | Default to uniform scaling with the complete picture centered in both axes. Choose fill explicitly to crop the edges and cover the area. |
 | Return to floating window | Restore the original native window. The return shortcut on **Controls** provides the same action. |
 | Close | Request the source player's own close action when available. |
@@ -124,6 +124,10 @@ Tap the embedded video to show compact glass controls. They hide automatically a
 - **Frosted surrounding area:** unused space shows the panel's wallpaper and frost effect. Black bars already drawn by the source player remain part of its picture; they are not detected or removed automatically.
 
 Locking the device or closing the workspace restores the native window. A manually returned window stays outside after unlocking until it is captured again.
+
+**Sharper Bilibili video (optional)**
+
+Select Bilibili (`tv.danmaku.bili`) in NeXtep's LSPosed scope and restart Bilibili. When its own mini-player is docked, NeXtep requests a larger rendering size to match the video panel. Releasing the window restores its original size. If the scope is off or the player cannot resize its video, NeXtep scales the original window as before. Your stream quality setting, system PiP and other apps are unaffected.
 
 #### Energy monitoring and resource use
 
@@ -146,7 +150,7 @@ The control area and slot backgrounds use the wallpaper, including adaptations f
 
 | Setting | Options and behavior |
 |---------|----------------------|
-| Top display content | NeXtep icon, time, date and weekday, blank, or custom text. The default is the icon; mode changes take effect immediately. |
+| Top display content | Choose the NeXtep icon (default), time, date and weekday, blank space or custom text. Two spaces separate the date and weekday. Changes take effect immediately. |
 | Clock seconds | Optional, disabled by default; the switch appears beside the time option. |
 | Custom text | The editor appears in custom-text mode. Drafts are remembered when switching modes; tap **Save text** to apply edits. |
 | Looping text | Disabled by default. Enable continuous scrolling for both short and long text; otherwise text is centered and overflow is ellipsized. Scrolling pauses while the workspace is hidden. |
@@ -161,7 +165,7 @@ The control area and slot backgrounds use the wallpaper, including adaptations f
 - **Advanced page groups:** separate **Runtime and diagnostics** from **Shell commands**, with energy monitoring, command prerequisites, copy buttons, and setup instructions in their respective sections.
 - **Languages:** follow the system or select **Simplified Chinese, Traditional Chinese, English, Japanese, or Korean** for the app and workspace.
 - **Settings shortcut:** tap the control area's gear button to open NeXtep settings while keeping workspace mode active.
-- **About:** view the installed version, check for updates, open release and source pages, and read license information and acknowledgements.
+- **About** — Check the installed version, look for updates, and view licenses and credits. Download, release and source links open in the default browser when available. Otherwise, Android chooses a compatible app.
 - **Update download:** view available release notes and open the APK download in a browser. Downloaded updates are installed manually.
 
 ### Requirements
@@ -170,7 +174,7 @@ The control area and slot backgrounds use the wallpaper, including adaptations f
 - A matching **ColorOS 16 / 17** build on an adapted device.
 - **KernelSU** or another compatible root solution.
 - **Zygisk and LSPosed** with modern libxposed API support.
-- Enable the module for all applicable packages in the bundled [scope list](https://github.com/lujinxin/NeXtep/blob/main/app/src/main/resources/META-INF/xposed/scope.list), including SystemUI, system framework, launcher, app-clone service, and assistant panel.
+- Enable the module for the applicable system components in the bundled [scope list](https://github.com/lujinxin/NeXtep/blob/main/app/src/main/resources/META-INF/xposed/scope.list), including SystemUI, system framework, launcher, app-clone service, and assistant panel.
 
 This module modifies **SystemUI, Launcher, and system-server behavior**. **Keep a working recovery path**, and disable the module if the device enters a boot loop or core UI becomes unstable.
 
@@ -180,7 +184,7 @@ Testing has not covered every app or edge case. Other devices and ROMs require s
 
 1. Download the APK from [GitHub Releases](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases), or build it using [docs/BUILDING.md](https://github.com/lujinxin/NeXtep/blob/main/docs/BUILDING.md).
 2. Install it on the target device.
-3. Enable NeXtep in LSPosed for all applicable packages in the bundled scope list.
+3. Enable NeXtep in LSPosed for the applicable system components in the bundled scope list. The Bilibili scope is optional.
 4. Reboot the device.
 5. Open NeXtep's **Settings** page to configure the workspace and add its Control Center tile.
 
@@ -272,7 +276,7 @@ Copyright 2026 lujinxin.
 
 本项目主要适配**一加 PLK110**，此前已在 **Android 16 / ColorOS 16** 上验证，近期功能与兼容性验证基于 **Android 17 / ColorOS 17**。项目依赖 Android 和 ColorOS 的私有行为，因此**其他设备、系统版本和厂商桌面需要经过适配**。
 
-**正式分支：2.2.2。** 测试版源码位于 [beta](https://github.com/lujinxin/NeXtep/tree/beta)，已发布的 APK 可从 GitHub Releases 获取。
+**正式分支：2.3.0。** 测试版源码位于 [beta](https://github.com/lujinxin/NeXtep/tree/beta)，已发布的 APK 可从 GitHub Releases 获取。
 
 [下载与更新记录](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [哔哩哔哩演示视频](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
@@ -284,7 +288,7 @@ Copyright 2026 lujinxin.
 
 - **保留原生桌面**：不将 NeXtep 注册为替代的主屏幕应用，并对桌面快捷菜单、桌面搜索和负一屏进行适配。
 - **一个主窗口、三个实时小窗**：同时展示多个应用任务，可在主窗口与小窗之间移动整个任务。
-- **左右侧布局**：通过控制区的布局按钮，将小窗侧栏切换到屏幕左侧或右侧。
+- **左右侧布局**　点击半透明胶囊的左半边或右半边切换小窗侧栏位置。滑块指示当前布局，退出箭头随侧栏方向变化。左右布局、设置和退出四个按钮按下时都会轻微缩小。
 - **竖屏与双向横屏**：控制区和三个小窗保持相对机身的原有布局，主窗口应用随系统方向旋转；控制区内的视频画面可独立跟随屏幕方向，无需移动控制区或重建小窗布局。
 - **虚拟按键适配**：可根据系统导航栏边界调整主窗与小窗布局。三键导航时开启，手势导航时关闭；更改系统导航方式后，重新开关一次此选项。
 - **任务保留与恢复**：关闭并重新打开工作区时，可恢复仍保留在系统中的符合条件的小窗任务；锁屏时暂停小窗输出，解锁后恢复工作区及原有任务。
@@ -310,7 +314,7 @@ Copyright 2026 lujinxin.
 #### 最近任务
 
 - 从「功能」页向右滑动进入「任务」页。点击任务卡可在主窗口恢复应用，长按可拖入小窗。
-- 上滑任务卡可关闭任务，下滑可切换 ColorOS 后台锁定状态。
+- 上滑任务卡可关闭任务，下滑可切换 ColorOS 后台锁定状态。已锁定的应用会显示锁标，清理后台时会保留这些应用。
 - 双指向上滑动可清理后台，保留已锁定的任务和工作区内正在使用的应用。
 
 #### 跨窗口拖拽分享
@@ -319,7 +323,7 @@ Copyright 2026 lujinxin.
 
 #### App 栏与系统分身
 
-- **应用搜索**：点击 App 栏开头固定的放大镜，可按应用名或包名查找可启动的应用。可在「设置 → App 栏」关闭搜索入口。
+- **应用搜索**　点击 App 栏开头的放大镜，搜索框会平滑展开并唤起键盘，应用图标随之移动，名称逐渐显示。输入应用名或包名即可查找，点击关闭按钮收起搜索框。可在「设置 → App 栏」关闭搜索入口。
 - **自动排序**：按最近使用情况排列应用快捷方式，默认使用此模式。
 - **手动排序**：最多选择 **36 个应用**，支持移除快捷方式，并长按已选项目拖动调整顺序。
 - **系统分身应用**：分身应用可出现在 App 栏和手动选择列表中，通过分身标记与原应用区分。
@@ -354,7 +358,7 @@ Copyright 2026 lujinxin.
 |------|------|
 | 播放/暂停 | 使用来源应用的媒体会话或可用的原生播放控件，是否可用取决于播放器。 |
 | 播放进度 | 播放器提供时长、播放位置和跳转能力时，可拖动进度条。 |
-| 返回 App 内播放 | 调用来源播放器的原生返回动作，或展开系统画中画。支持相应动作时显示按钮。 |
+| 返回 App 内播放 | 返回来源播放器或展开系统画中画。使用支持该操作的哔哩哔哩小窗时，可回到当前视频播放页或直播间。播放器提供返回操作时显示此按钮。 |
 | 完整显示/铺满 | 默认等比缩放，在两个方向上居中显示完整画面；手动选择铺满时裁切边缘以覆盖播放区域。 |
 | 返回原小窗 | 恢复原来的原生悬浮窗，功能页的返回快捷按钮提供相同操作。 |
 | 关闭 | 在可用时，请求来源播放器自身执行关闭操作。 |
@@ -364,6 +368,10 @@ Copyright 2026 lujinxin.
 - **磨砂留边**：画面外的空余区域继续使用面板壁纸和磨砂效果。来源播放器自身绘制的黑边仍属于原始画面，不会被自动识别和去除。
 
 锁屏或退出工作区时，会归还原悬浮窗。手动返回的小窗在解锁后保持在外部，直到再次接入。
+
+**哔哩哔哩小窗清晰度增强（可选）**
+
+在 LSPosed 的 NeXtep 作用域中勾选哔哩哔哩（`tv.danmaku.bili`），然后重新启动哔哩哔哩。接入视频页时，NeXtep 会根据视频区大小尝试提高哔哩哔哩自带小窗的渲染分辨率，释放时恢复原尺寸。未勾选或播放器无法调整视频尺寸时，继续使用原有的整窗缩放。此项增强不改变片源画质设置，也不影响系统画中画或其他应用。
 
 #### 能耗监测与运行开销
 
@@ -386,7 +394,7 @@ Copyright 2026 lujinxin.
 
 | 设置项 | 选项与行为 |
 |--------|------------|
-| 顶部显示内容 | NeXtep 图标、时间、日期＋星期、留空、自定义文本；默认显示图标，切换选项即时生效。 |
+| 顶部显示内容 | 可选 NeXtep 图标（默认）、时间、日期＋星期、留空或自定义文本。日期和星期之间留两个空格。切换选项即时生效。 |
 | 显示秒 | 默认关闭，开关位于时间选项右侧。 |
 | 自定义文本 | 选择自定义文本时显示编辑框；切换模式会保留草稿，编辑后点击<strong>“保存文本”</strong>生效。 |
 | 循环滚动文字 | 默认关闭；开启后短文本与长文本均循环滚动，关闭时居中显示，超长部分省略；工作区隐藏时暂停滚动。 |
@@ -401,7 +409,7 @@ Copyright 2026 lujinxin.
 - **高级页分组**：将**“运行与诊断”**和**“Shell 命令”**分开，分别提供能耗监测、命令使用前提、复制按钮及配置步骤。
 - **语言选择**：应用与工作区可跟随系统，或手动选择**简体中文、繁体中文、英语、日语、韩语**。
 - **设置快捷入口**：点击工作区控制区的齿轮按钮打开 NeXtep 设置，并保持小窗模式。
-- **关于页面**：查看已安装版本、检查更新、打开发布页面和源码，以及查看开源协议与致谢名单。
+- **关于页面**　查看当前版本、检查更新、阅读开源协议与致谢名单。下载更新、打开发布页或查看源码时优先使用默认浏览器，找不到时由系统选择可打开链接的应用。
 - **更新下载**：查看可用版本的更新说明，通过浏览器下载 APK，下载后手动安装。
 
 ### 使用要求
@@ -410,7 +418,7 @@ Copyright 2026 lujinxin.
 - 与已适配设备相匹配的 **ColorOS 16 / 17** 系统版本。
 - **KernelSU** 或其他兼容的 Root 方案。
 - **Zygisk 和 LSPosed**，并支持新版 libxposed API。
-- 在 LSPosed 中勾选内置[作用域列表](https://github.com/lujinxin/NeXtep/blob/main/app/src/main/resources/META-INF/xposed/scope.list)中适用于当前设备的全部项目，包括 SystemUI、系统框架、桌面、应用分身服务和负一屏。
+- 在 LSPosed 中勾选内置[作用域列表](https://github.com/lujinxin/NeXtep/blob/main/app/src/main/resources/META-INF/xposed/scope.list)中适用于当前设备的系统组件，包括 SystemUI、系统框架、桌面、应用分身服务和负一屏。
 
 本模块会修改 **SystemUI、桌面和 system server 的行为**。**请确保设备具备可用的恢复手段**；如果设备出现无法开机或核心界面不稳定等问题，请停用本模块。
 
@@ -420,7 +428,7 @@ Copyright 2026 lujinxin.
 
 1. 从 [GitHub Releases](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) 下载 APK，或按照 [docs/BUILDING.md](https://github.com/lujinxin/NeXtep/blob/main/docs/BUILDING.md) 自行构建。
 2. 将 APK 安装到目标设备。
-3. 在 LSPosed 中为内置作用域列表中适用于当前设备的全部项目启用 NeXtep。
+3. 在 LSPosed 中为内置作用域列表中适用于当前设备的系统组件启用 NeXtep。哔哩哔哩是可选作用域。
 4. 重启设备。
 5. 打开 NeXtep 的**“设置”**页，配置工作区并添加控制中心入口。
 
