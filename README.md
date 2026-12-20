@@ -32,7 +32,7 @@
 
 The project primarily targets **OnePlus PLK110**, previously verified on **Android 16 / ColorOS 16**. Recent feature and compatibility testing is based on **Android 17 / ColorOS 17**. It relies on private Android and ColorOS behavior, so **other devices, ROM versions, and vendor launchers require adaptation**.
 
-**Stable channel: 2.3.0.** Development builds are maintained on [beta](https://github.com/lujinxin/NeXtep/tree/beta); published APKs are available from GitHub Releases.
+**Stable channel: 2.3.1.** Development builds are maintained on [beta](https://github.com/lujinxin/NeXtep/tree/beta); published APKs are available from GitHub Releases.
 
 [Download and release notes](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [Demo video on Bilibili](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
@@ -43,6 +43,7 @@ The project primarily targets **OnePlus PLK110**, previously verified on **Andro
 #### Workspace and layout
 
 - **Stock launcher:** keeps the ColorOS launcher without registering a replacement HOME app, with adaptations for launcher shortcut menus, desktop search, and the assistant panel.
+- **Experimental launcher support:** includes Xiaomi HyperOS (China and global launchers) and Honor MagicOS; compatibility may vary by device and system version.
 - **One main window and three live slots:** keep several app tasks visible together and move whole tasks between the main window and slots.
 - **Left and right layouts** — Tap either half of the translucent switch to move the sidebar. The slider shows the selected side, and the exit arrow follows it. Both layout buttons, Settings and Exit respond to a press with a slight change in size.
 - **Portrait and both landscape orientations:** keep the control area and three slots in their layout relative to the phone while the main app follows system rotation. The embedded video can follow the screen direction independently, without moving the control area or rebuilding the slot layout.
@@ -82,7 +83,7 @@ Drag text, images, or files from the main app onto an occupied slot to open the 
 - **App search** — Tap the magnifying glass to expand the search field and bring up the keyboard. As the field opens, icons shift and app names fade in. Search by app name or package name. Tap the close button to collapse the field. Hide the shortcut in **Settings → App strip**.
 - **Automatic ordering:** arrange app shortcuts by recent usage; this is the default mode.
 - **Manual ordering:** choose up to **36 apps**, remove shortcuts, and long-press selected entries to reorder them.
-- **System app clones:** show cloned apps in the app strip and manual selection list, with clone labels to distinguish them from the original apps.
+- **System app clones:** show cloned apps in the app strip and manual selection list, with clone labels to distinguish them from the original apps. On ColorOS, choosing a specific original or cloned app also reduces repeated clone-selection prompts.
 
 #### Gestures and app exclusions
 
@@ -102,7 +103,7 @@ The panel retains readings across screen lock and refreshes transfer rates short
 
 #### Control-area video
 
-The control area has **Tasks**, **Controls**, and **Video** pages. Supported floating video windows are detected and displayed automatically, with playback remaining in the source app. The supported sources are system picture-in-picture (PiP) and eligible app-provided floating video windows; OEM freeform windows and secure/protected video are not generally supported.
+The control area has four pages: **Tasks**, **Controls**, **Video**, and **App volume**. Supported floating video windows are detected and displayed automatically, with playback remaining in the source app. The supported sources are system picture-in-picture (PiP) and eligible app-provided floating video windows; OEM freeform windows and secure/protected video are not generally supported.
 
 1. Start playback in the source app and enable system PiP or the app's own floating video window.
 2. Open the workspace. With **Automatically capture floating video** enabled, a supported floating window moves into the **Video** page.
@@ -113,6 +114,7 @@ Tap the embedded video to show compact glass controls. They hide automatically a
 | Control | Behavior |
 |---------|----------|
 | Play / pause | Use the source app's media session or an available native player control. Availability depends on the player. |
+| Previous / next | Switch episodes or tracks when the source player supports these actions. |
 | Seek | Drag the progress slider when the player reports duration, playback position, and seek support. |
 | Return to playback in app | Return to the original player or expand system PiP. For supported Bilibili mini-players, this reopens the current video or live room. The button appears when the player provides a return action. |
 | Show full picture / Fill area | Default to uniform scaling with the complete picture centered in both axes. Choose fill explicitly to crop the edges and cover the area. |
@@ -128,6 +130,18 @@ Locking the device or closing the workspace restores the native window. A manual
 **Sharper Bilibili video (optional)**
 
 Select Bilibili (`tv.danmaku.bili`) in NeXtep's LSPosed scope and restart Bilibili. When its own mini-player is docked, NeXtep requests a larger rendering size to match the video panel. Releasing the window restores its original size. If the scope is off or the player cannot resize its video, NeXtep scales the original window as before. Your stream quality setting, system PiP and other apps are unaffected.
+
+#### App volume
+
+Swipe left from **Video** to open **App volume**. The page displays apps that are playing audio or video, with a vertical liquid-glass volume slider above each app icon.
+
+| Control | Behavior |
+|---------|----------|
+| Adjust app volume | Drag the slider up or down to set the app's volume from 0% to 100%. |
+| Mute / restore | Tap an app icon to mute it or restore its last nonzero volume. |
+| Cloned apps | The original app and its system clones have separate volume controls. |
+
+Availability depends on the player's compatibility with Android's per-player volume control. The system media volume still applies.
 
 #### Energy monitoring and resource use
 
@@ -276,7 +290,7 @@ Copyright 2026 lujinxin.
 
 本项目主要适配**一加 PLK110**，此前已在 **Android 16 / ColorOS 16** 上验证，近期功能与兼容性验证基于 **Android 17 / ColorOS 17**。项目依赖 Android 和 ColorOS 的私有行为，因此**其他设备、系统版本和厂商桌面需要经过适配**。
 
-**正式分支：2.3.0。** 测试版源码位于 [beta](https://github.com/lujinxin/NeXtep/tree/beta)，已发布的 APK 可从 GitHub Releases 获取。
+**正式分支：2.3.1。** 测试版源码位于 [beta](https://github.com/lujinxin/NeXtep/tree/beta)，已发布的 APK 可从 GitHub Releases 获取。
 
 [下载与更新记录](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [哔哩哔哩演示视频](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
@@ -287,6 +301,7 @@ Copyright 2026 lujinxin.
 #### 工作区与布局
 
 - **保留原生桌面**：不将 NeXtep 注册为替代的主屏幕应用，并对桌面快捷菜单、桌面搜索和负一屏进行适配。
+- **实验性桌面适配**：小米 HyperOS（国内版及国际版桌面）与荣耀 MagicOS，兼容性因设备和系统版本而异。
 - **一个主窗口、三个实时小窗**：同时展示多个应用任务，可在主窗口与小窗之间移动整个任务。
 - **左右侧布局**　点击半透明胶囊的左半边或右半边切换小窗侧栏位置。滑块指示当前布局，退出箭头随侧栏方向变化。左右布局、设置和退出四个按钮按下时都会轻微缩小。
 - **竖屏与双向横屏**：控制区和三个小窗保持相对机身的原有布局，主窗口应用随系统方向旋转；控制区内的视频画面可独立跟随屏幕方向，无需移动控制区或重建小窗布局。
@@ -326,7 +341,7 @@ Copyright 2026 lujinxin.
 - **应用搜索**　点击 App 栏开头的放大镜，搜索框会平滑展开并唤起键盘，应用图标随之移动，名称逐渐显示。输入应用名或包名即可查找，点击关闭按钮收起搜索框。可在「设置 → App 栏」关闭搜索入口。
 - **自动排序**：按最近使用情况排列应用快捷方式，默认使用此模式。
 - **手动排序**：最多选择 **36 个应用**，支持移除快捷方式，并长按已选项目拖动调整顺序。
-- **系统分身应用**：分身应用可出现在 App 栏和手动选择列表中，通过分身标记与原应用区分。
+- **系统分身应用**：分身应用可出现在 App 栏和手动选择列表中，通过分身标记与原应用区分。在 ColorOS 上直接选择本体或分身时，可减少重复弹出分身选择窗口的情况。
 
 #### 手势与应用排除
 
@@ -346,7 +361,7 @@ Copyright 2026 lujinxin.
 
 #### 控制区视频
 
-控制区包含「任务」「功能」和「视频」三页，可自动识别并接入支持的悬浮视频小窗，播放仍由来源应用负责。接入来源包括系统画中画（PiP）和符合条件的应用自带视频悬浮窗；厂商自由小窗和安全/受保护视频不属于通用支持范围。
+控制区包含「任务」「功能」「视频」和「应用音量」四页，可自动识别并接入支持的悬浮视频小窗，播放仍由来源应用负责。接入来源包括系统画中画（PiP）和符合条件的应用自带视频悬浮窗；厂商自由小窗和安全/受保护视频不属于通用支持范围。
 
 1. 先在来源应用中播放视频，并开启系统画中画或应用自己的悬浮小窗。
 2. 打开工作区。开启「自动捕获视频小窗」时，支持的悬浮小窗会自动接入「视频」页。
@@ -357,6 +372,7 @@ Copyright 2026 lujinxin.
 | 控件 | 行为 |
 |------|------|
 | 播放/暂停 | 使用来源应用的媒体会话或可用的原生播放控件，是否可用取决于播放器。 |
+| 上一集/下一集 | 来源播放器支持时，可切换上一集、下一集或上一首、下一首。 |
 | 播放进度 | 播放器提供时长、播放位置和跳转能力时，可拖动进度条。 |
 | 返回 App 内播放 | 返回来源播放器或展开系统画中画。使用支持该操作的哔哩哔哩小窗时，可回到当前视频播放页或直播间。播放器提供返回操作时显示此按钮。 |
 | 完整显示/铺满 | 默认等比缩放，在两个方向上居中显示完整画面；手动选择铺满时裁切边缘以覆盖播放区域。 |
@@ -372,6 +388,18 @@ Copyright 2026 lujinxin.
 **哔哩哔哩小窗清晰度增强（可选）**
 
 在 LSPosed 的 NeXtep 作用域中勾选哔哩哔哩（`tv.danmaku.bili`），然后重新启动哔哩哔哩。接入视频页时，NeXtep 会根据视频区大小尝试提高哔哩哔哩自带小窗的渲染分辨率，释放时恢复原尺寸。未勾选或播放器无法调整视频尺寸时，继续使用原有的整窗缩放。此项增强不改变片源画质设置，也不影响系统画中画或其他应用。
+
+#### 应用独立音量
+
+从「视频」页向左滑动进入「应用音量」页，显示正在播放音频或视频的应用，每个应用图标上方配有液态玻璃风格的竖向音量滑块。
+
+| 控件 | 行为 |
+|------|------|
+| 应用音量 | 上下拖动滑块，独立调节对应应用的音量（0%–100%）。 |
+| 静音/恢复 | 点击应用图标静音，再次点击恢复上次的非零音量。 |
+| 应用分身 | 应用本体和系统分身分别显示并独立调节。 |
+
+功能可用性取决于播放器对 Android 独立播放器音量控制的兼容性，系统媒体总音量仍然有效。
 
 #### 能耗监测与运行开销
 
