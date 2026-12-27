@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Android-16%2B-3DDC84?style=flat&logo=android&logoColor=white" alt="Android 16+">
+  <img src="https://img.shields.io/badge/Android-14%2B-3DDC84?style=flat&logo=android&logoColor=white" alt="Android 14+ (experimental on 14 and 15)">
   <img src="https://img.shields.io/github/v/release/Xposed-Modules-Repo/io.github.lujinxin.nextep?display_name=release" alt="Latest release">
   <img src="https://img.shields.io/badge/status-stable-2EA44F?style=flat" alt="Status: stable">
   <img src="https://img.shields.io/badge/Root-Required-C62828?style=flat" alt="Root required">
@@ -28,35 +28,38 @@
 
 ## English
 
-**NeXtep** is an **LSPosed module** that adds a **native side workspace** to ColorOS 16 / 17 while keeping the **stock launcher**. It provides **one main window and three live task slots**, with task switching, drag-and-drop, workspace monitoring, and customizable app shortcuts integrated into SystemUI.
+**NeXtep** is an **LSPosed module** that adds a **native side workspace** to ColorOS 16 / 17 while keeping the **stock launcher**. Move apps between **one main window and three live slots**, or move an app or landscape game into the upper control area and interact with it there.
 
 The project primarily targets **OnePlus PLK110**, previously verified on **Android 16 / ColorOS 16**. Recent feature and compatibility testing is based on **Android 17 / ColorOS 17**. It relies on private Android and ColorOS behavior, so **other devices, ROM versions, and vendor launchers require adaptation**.
 
-**Stable channel: 2.3.1.** Development builds are maintained on [beta](https://github.com/lujinxin/NeXtep/tree/beta); published APKs are available from GitHub Releases.
+**Stable release 2.3.2** · Follow the [beta branch](https://github.com/lujinxin/NeXtep/tree/beta) for development builds.
 
 [Download and release notes](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [Demo video on Bilibili](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
-[Features](#features) · [Energy monitoring](#energy-monitoring-and-resource-use) · [Requirements](#requirements) · [Installation](#installation) · [Workspace controls](#open-and-close-the-workspace) · [External commands](#external-commands) · [Behavior switches](#behavior-switches)
+[Features](#features) · [Apps in the control area](#apps-in-the-upper-control-area) · [Notification banners](#repair-notification-banners) · [Energy monitoring](#energy-monitoring-and-resource-use) · [Requirements](#requirements) · [Installation](#installation) · [Workspace controls](#open-and-close-the-workspace) · [External commands](#external-commands) · [Behavior switches](#behavior-switches)
 
 ### Features
 
 #### Workspace and layout
 
 - **Stock launcher:** keeps the ColorOS launcher without registering a replacement HOME app, with adaptations for launcher shortcut menus, desktop search, and the assistant panel.
-- **Experimental launcher support:** includes Xiaomi HyperOS (China and global launchers) and Honor MagicOS; compatibility may vary by device and system version.
-- **One main window and three live slots:** keep several app tasks visible together and move whole tasks between the main window and slots.
-- **Left and right layouts** — Tap either half of the translucent switch to move the sidebar. The slider shows the selected side, and the exit arrow follows it. Both layout buttons, Settings and Exit respond to a press with a slight change in size.
+- **Experimental launcher support** — Xiaomi HyperOS (China and global launchers) and Honor MagicOS. Adaptations for some Honor devices help apps fit their slots and regain their original size when returning to the main window. Compatibility varies by device and system version.
+- **One main window and three live slots** — Move whole tasks between windows. The preview scales with the window during the transition. When leaving a landscape game, the app icon and wallpaper follow the portrait home screen layout as it comes back into view.
+- **Left and right layouts** — Tap either side of the layout switch or drag the slider and release to move the sidebar. The slider follows your finger and the exit arrow turns with the layout.
+- **Liquid glass** — Workspace buttons, the app search field, media and video controls, volume sliders, and the **+** buttons in empty slots share a liquid-glass appearance.
 - **Portrait and both landscape orientations:** keep the control area and three slots in their layout relative to the phone while the main app follows system rotation. The embedded video can follow the screen direction independently, without moving the control area or rebuilding the slot layout.
 - **Navigation-button adaptation:** optionally fit the main window and slots around the system navigation bar. Enable it for three-button navigation and disable it for gesture navigation; after changing the system navigation mode, toggle the option again.
 - **Task retention:** restore eligible slot tasks that remain in the system when closing and reopening the workspace. Locking pauses slot output; unlocking restores the workspace with its tasks.
 - **System integration:** coexists with native floating windows above the workspace panels, and includes adaptations for keyboard focus, notification shade and Control Center interaction, brightness controls, and video-window sizing.
+
+From left to right, the five control-area pages are **Tasks**, **Controls**, **Video**, **App**, and **App volume**. From **Controls**, swipe right for recent tasks or swipe left to explore the other three pages.
 
 #### Task management
 
 | Action | How to use it |
 |--------|---------------|
 | Put the main app in a slot | With a regular app in the main window, tap the **+** in an empty slot. |
-| Add from Recents | Center the desired task card in system Recents, then tap an empty slot's **+**. Recents stays open so you can add more apps. Exit split screen before adding a grouped split-screen card. |
+| Add from Recents | Center the desired task card in system Recents, then tap an empty slot's **+**. Recents stays open so you can add more apps. Centered card detection supports ColorOS Launcher 17.6.3. Exit split screen before adding a grouped split-screen card. |
 | Exchange a slot with the main window | Tap an occupied slot, or long-press it and drag it onto the main window. |
 | Move or exchange slots | Long-press an occupied slot and drag it onto an empty slot to move, or another occupied slot to exchange. Drop targets are highlighted during dragging. |
 | Open an app in the main window | Tap its icon in the app strip. |
@@ -72,6 +75,7 @@ The optional **Minimize the main-window app when switching from the top bar** se
 
 - Swipe right from **Controls** to open **Tasks**. Tap a card to restore it in the main window, or long-press and drag it into a slot.
 - Swipe up on a card to close the app or down to toggle its ColorOS background lock. A lock icon marks apps that will stay open when you clear recent tasks.
+- Swipe left with two fingers on the **Tasks** page to return to **Controls**.
 - Swipe up with two fingers to clear background tasks. Locked tasks and apps in use in the workspace are preserved.
 
 #### Cross-window sharing
@@ -88,8 +92,8 @@ Drag text, images, or files from the main app onto an occupied slot to open the 
 #### Gestures and app exclusions
 
 - **Four-finger gesture:** pinch four fingers together to enter the workspace and spread them apart to exit. It is enabled by default and can be switched independently of the status-bar gesture.
-- **Game exclusion:** enabled by default. Four-finger gestures are suspended when a system-recognized game is in the foreground or any workspace slot.
-- **App blacklist:** select apps by icon and name, with a checkbox on the right. Four-finger gestures are suspended while a selected app or its system clone is in the foreground or a slot. The list is empty by default.
+- **Game exclusion** — Enabled by default. Four-finger gestures pause when a game recognized by the system is visible in the main window, any slot, or the upper **App** page.
+- **App blacklist** — Select apps to pause four-finger gestures whenever the app or its system clone is visible in the main window, any slot, or the upper **App** page. The list is empty by default.
 
 These exclusions apply to the four-finger gesture. Other workspace entry points remain available.
 
@@ -103,13 +107,13 @@ The panel retains readings across screen lock and refreshes transfer rates short
 
 #### Control-area video
 
-The control area has four pages: **Tasks**, **Controls**, **Video**, and **App volume**. Supported floating video windows are detected and displayed automatically, with playback remaining in the source app. The supported sources are system picture-in-picture (PiP) and eligible app-provided floating video windows; OEM freeform windows and secure/protected video are not generally supported.
+The **Video** page can automatically display system picture-in-picture (PiP) and eligible floating video windows provided by apps. The source app handles playback. OEM freeform windows and secure or protected video are generally unsupported.
 
 1. Start playback in the source app and enable system PiP or the app's own floating video window.
 2. Open the workspace. With **Automatically capture floating video** enabled, a supported floating window moves into the **Video** page.
 3. Swipe left or right across the control area to switch between **Controls** and **Video**. If the window remains outside, use the video shortcut on **Controls** or tap **Show video here** on **Video**.
 
-Tap the embedded video to show compact glass controls. They hide automatically after a short delay.
+Tap the video to show or hide playback buttons and the progress bar. The controls fade out after a short delay. Tap during the fade to bring them back immediately.
 
 | Control | Behavior |
 |---------|----------|
@@ -131,17 +135,37 @@ Locking the device or closing the workspace restores the native window. A manual
 
 Select Bilibili (`tv.danmaku.bili`) in NeXtep's LSPosed scope and restart Bilibili. When its own mini-player is docked, NeXtep requests a larger rendering size to match the video panel. Releasing the window restores its original size. If the scope is off or the player cannot resize its video, NeXtep scales the original window as before. Your stream quality setting, system PiP and other apps are unaffected.
 
+#### Apps in the upper control area
+
+1. Open an app or landscape game in the main window. Swipe left from **Video** to open the **App** page.
+2. Check the app name and tap **Show app here**. Once the app moves into the upper area, you can tap, swipe, or use multi-touch gestures directly in the app.
+3. To switch pages, swipe horizontally on the short bar at the bottom of the picture or in the space around it. Return to **App** to continue.
+4. Tap **…** in the upper-right corner and choose **Return to main window** or **Send to background**.
+
+All three sidebar slots remain available. Locking the device pauses the picture until you unlock it. Closing the workspace sends the upper app to the background. Some apps and games may reload when moving between displays.
+
 #### App volume
 
-Swipe left from **Video** to open **App volume**. The page displays apps that are playing audio or video, with a vertical liquid-glass volume slider above each app icon.
+Swipe left from **App** to open **App volume**. The system media volume slider stays to the left of the app sliders and remains available even when no app is playing media. Scroll horizontally through the app sliders if they do not all fit.
 
 | Control | Behavior |
 |---------|----------|
+| System volume | Drag the slider to adjust media volume. Tap the icon below to mute or restore it. The slider follows media volume changes made with the phone's volume keys. |
 | Adjust app volume | Drag the slider up or down to set the app's volume from 0% to 100%. |
 | Mute / restore | Tap an app icon to mute it or restore its last nonzero volume. |
 | Cloned apps | The original app and its system clones have separate volume controls. |
 
-Availability depends on the player's compatibility with Android's per-player volume control. The system media volume still applies.
+Individual adjustment requires a compatible player. The system media volume limits the output of every app.
+
+#### Repair notification banners
+
+If a notification makes a sound and appears in the notification shade but no banner appears at the top of the screen, open **Advanced → Runtime and diagnostics → Notification banners** to check the system setting.
+
+- **Off** — Tap **Repair**, then **Turn on**. Once you confirm, NeXtep enables the system banner setting for all apps and checks that the change took effect.
+- **On** — Tap **Check** to refresh the status. If banners are missing for one app, check its notification permissions, notification categories, and Do Not Disturb.
+- **SystemUI unavailable** — Select SystemUI in NeXtep’s LSPosed scope and restart the device.
+
+The repair only changes how notifications appear. It leaves notification delivery, app permissions, notification categories, and Do Not Disturb settings unchanged.
 
 #### Energy monitoring and resource use
 
@@ -176,16 +200,17 @@ The control area and slot backgrounds use the wallpaper, including adaptations f
 #### Settings, languages, and updates
 
 - **Settings / Advanced / About:** use bottom navigation to switch between workspace settings, runtime diagnostics and external-control commands, and project information. The settings interface follows the system's light or dark theme and uses a liquid-glass bottom navigation bar.
-- **Advanced page groups:** separate **Runtime and diagnostics** from **Shell commands**, with energy monitoring, command prerequisites, copy buttons, and setup instructions in their respective sections.
+- **Advanced** — **Runtime and diagnostics** includes the energy monitor and notification banner repair. **Shell commands** lists prerequisites, copy buttons, and setup instructions.
 - **Languages:** follow the system or select **Simplified Chinese, Traditional Chinese, English, Japanese, or Korean** for the app and workspace.
 - **Settings shortcut:** tap the control area's gear button to open NeXtep settings while keeping workspace mode active.
-- **About** — Check the installed version, look for updates, and view licenses and credits. Download, release and source links open in the default browser when available. Otherwise, Android chooses a compatible app.
+- **About** — Check the installed version, look for updates, and view licenses and credits. **Open-source acknowledgements** lists each project's purpose and license. Tap an entry to open its GitHub repository. External links open in the default browser when available.
 - **Update download:** view available release notes and open the APK download in a browser. Downloaded updates are installed manually.
 
 ### Requirements
 
-- **OnePlus PLK110**: previously verified on **Android 16 / API 36, ColorOS 16**; recent partial device testing uses **Android 17 / API 37, ColorOS 17**. The APK minimum is API 35, which does not imply compatibility with every device on that API level.
-- A matching **ColorOS 16 / 17** build on an adapted device.
+- **OnePlus PLK110**: previously verified on **Android 16 / API 36, ColorOS 16**; recent partial device testing uses **Android 17 / API 37, ColorOS 17**.
+- The minimum installation version is **Android 14 / API 34**. Support for Android 14 and Android 15 is experimental. GPU power readings require Android 15 or later and device support.
+- Use a system build and launcher adapted for the device. ColorOS 16 / 17 is the primary target; Xiaomi HyperOS and Honor MagicOS launcher support is experimental.
 - **KernelSU** or another compatible root solution.
 - **Zygisk and LSPosed** with modern libxposed API support.
 - Enable the module for the applicable system components in the bundled [scope list](https://github.com/lujinxin/NeXtep/blob/main/app/src/main/resources/META-INF/xposed/scope.list), including SystemUI, system framework, launcher, app-clone service, and assistant panel.
@@ -244,7 +269,7 @@ These switches are on the **Settings** page; appearance and app ordering are des
 |---------|---------|----------|
 | Status-bar gesture | On | Enable or disable the top-right horizontal gesture. The Control Center tile remains available. |
 | Four-finger gesture | On | Pinch four fingers together to enter and spread them apart to exit. |
-| Block gestures in games | On | Suspend four-finger gestures when a recognized game is in the foreground or a slot. App blacklist exclusions can be configured separately. |
+| Block gestures in games | On | Pause four-finger gestures when a recognized game is visible in the main window, any slot, or the upper App page. App blacklist exclusions can be configured separately. |
 | Swipe slot apps to the background | On | Enable or disable outward swipe dismissal. Dragging a slot to the control area remains available. |
 | Minimize the main-window app when switching from the top bar | Off | Move the previous app into an empty slot, or send it to the background if all slots are occupied. |
 | Automatically capture floating video | On | Show supported floating video windows on the Video page. Turn this off to capture manually. |
@@ -254,7 +279,7 @@ These switches are on the **Settings** page; appearance and app ordering are des
 
 ### Architecture
 
-The diagram shows how the regular APK coordinates with the LSPosed-injected SystemUI, stock launcher, assistant panel, app-clone service, and system_server. It separates main-window presentation from the three live slots and shows configuration reads, change notifications, and shared runtime state. Compatibility hooks are guarded individually and skip unavailable targets.
+The diagram shows how the NeXtep app works with LSPosed hooks in SystemUI, the stock launcher, the assistant panel, the app-clone service, and system_server. SystemUI manages the main window, three live slots, and the five control-area pages. The **App** page runs an app task on a separate virtual display. The **Video** page embeds a floating window from the source player. A signature permission protects requests to SystemUI to check or manually restore notification banners.
 
 [Architecture details](https://github.com/lujinxin/NeXtep/blob/main/docs/ARCHITECTURE.md) · [Interactive diagram (download HTML to view)](https://github.com/lujinxin/NeXtep/blob/main/docs/architecture/nextep-architecture.html) · [Diagram source](https://github.com/lujinxin/NeXtep/blob/main/docs/architecture/nextep-architecture.json)
 
@@ -286,35 +311,38 @@ Copyright 2026 lujinxin.
 
 ## 中文
 
-**NeXtep** 是一个 **LSPosed 模块**。它在保留 **ColorOS 16 / 17 原生桌面**的同时，为系统加入**原生侧边工作区**，提供**一个主窗口和三个实时小窗**，并将任务切换、拖动操作、工作区监测和自定义应用快捷方式集成到 SystemUI 中。
+**NeXtep** 是一个 **LSPosed 模块**，在保留 **ColorOS 16 / 17 原生桌面**的同时，为系统加入**原生侧边工作区**。你可以在**一个主窗口和三个实时小窗**之间切换应用，也可以把应用或横屏游戏移到上方控制区直接操作。
 
 本项目主要适配**一加 PLK110**，此前已在 **Android 16 / ColorOS 16** 上验证，近期功能与兼容性验证基于 **Android 17 / ColorOS 17**。项目依赖 Android 和 ColorOS 的私有行为，因此**其他设备、系统版本和厂商桌面需要经过适配**。
 
-**正式分支：2.3.1。** 测试版源码位于 [beta](https://github.com/lujinxin/NeXtep/tree/beta)，已发布的 APK 可从 GitHub Releases 获取。
+**正式版 2.3.2** · 测试版源码位于 [beta 分支](https://github.com/lujinxin/NeXtep/tree/beta)。
 
 [下载与更新记录](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [哔哩哔哩演示视频](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
-[功能](#功能) · [能耗监测](#能耗监测与运行开销) · [使用要求](#使用要求) · [安装](#安装) · [工作区入口](#打开与关闭工作区) · [外部命令](#外部调用命令) · [行为开关](#行为开关)
+[功能](#功能) · [上方应用](#上方应用) · [横幅通知](#修复横幅通知) · [能耗监测](#能耗监测与运行开销) · [使用要求](#使用要求) · [安装](#安装) · [工作区入口](#打开与关闭工作区) · [外部命令](#外部调用命令) · [行为开关](#行为开关)
 
 ### 功能
 
 #### 工作区与布局
 
 - **保留原生桌面**：不将 NeXtep 注册为替代的主屏幕应用，并对桌面快捷菜单、桌面搜索和负一屏进行适配。
-- **实验性桌面适配**：小米 HyperOS（国内版及国际版桌面）与荣耀 MagicOS，兼容性因设备和系统版本而异。
-- **一个主窗口、三个实时小窗**：同时展示多个应用任务，可在主窗口与小窗之间移动整个任务。
-- **左右侧布局**　点击半透明胶囊的左半边或右半边切换小窗侧栏位置。滑块指示当前布局，退出箭头随侧栏方向变化。左右布局、设置和退出四个按钮按下时都会轻微缩小。
+- **实验性桌面适配**　支持小米 HyperOS（国内版及国际版桌面）与荣耀 MagicOS。针对部分荣耀机型调整了小窗显示和切回主窗时的尺寸恢复，兼容性因设备和系统版本而异。
+- **一个主窗口、三个实时小窗**　移动整个应用任务时，预览画面随窗口缩放。横屏游戏返回竖屏桌面时，图标归位动画和壁纸会按竖屏布局衔接。
+- **左右侧布局**　点击布局切换按钮的左侧或右侧，也可直接左右拖动滑块，松手切换小窗侧栏位置。滑块跟随手指移动，退出箭头随布局方向变化。
+- **液态玻璃**　工作区操作按钮、应用搜索框、媒体与视频控件、音量滑杆和小窗添加按钮采用液态玻璃效果。
 - **竖屏与双向横屏**：控制区和三个小窗保持相对机身的原有布局，主窗口应用随系统方向旋转；控制区内的视频画面可独立跟随屏幕方向，无需移动控制区或重建小窗布局。
 - **虚拟按键适配**：可根据系统导航栏边界调整主窗与小窗布局。三键导航时开启，手势导航时关闭；更改系统导航方式后，重新开关一次此选项。
 - **任务保留与恢复**：关闭并重新打开工作区时，可恢复仍保留在系统中的符合条件的小窗任务；锁屏时暂停小窗输出，解锁后恢复工作区及原有任务。
 - **系统交互适配**：支持与系统原生悬浮窗共存，原生悬浮窗位于工作区面板上方；同时适配输入法焦点、通知栏、控制中心、亮度控件和视频窗口尺寸。
+
+控制区从左到右依次是「任务」「功能」「视频」「应用」「应用音量」五页。从「功能」页向右滑动查看最近任务，向左滑动依次进入其余三页。
 
 #### 任务管理
 
 | 操作 | 使用方法 |
 |------|----------|
 | 将主窗口应用加入小窗 | 主窗口为普通应用时，点击空小窗的 **＋**。 |
-| 从多任务页添加 | 将目标后台卡片移到屏幕中间，点击空小窗的 **＋**。添加后保持多任务页打开，可连续添加；分屏组合卡片需先退出分屏。 |
+| 从多任务页添加 | 在系统多任务页将目标卡片移到屏幕中间，点击空小窗的 **＋**。多任务页保持打开，可连续添加。已适配 ColorOS 桌面 17.6.3 的居中卡片识别。分屏组合卡片需先退出分屏。 |
 | 主窗口与小窗交换 | 点击已有应用的小窗，或长按小窗后拖到主窗口。 |
 | 小窗之间移动或交换 | 长按已有应用的小窗，拖到空小窗时移动，拖到已占用小窗时交换；拖动时高亮目标区域。 |
 | 在主窗口打开应用 | 点击顶部 App 栏中的应用图标。 |
@@ -330,6 +358,7 @@ Copyright 2026 lujinxin.
 
 - 从「功能」页向右滑动进入「任务」页。点击任务卡可在主窗口恢复应用，长按可拖入小窗。
 - 上滑任务卡可关闭任务，下滑可切换 ColorOS 后台锁定状态。已锁定的应用会显示锁标，清理后台时会保留这些应用。
+- 在「任务」页用双指向左滑动，可返回「功能」页。
 - 双指向上滑动可清理后台，保留已锁定的任务和工作区内正在使用的应用。
 
 #### 跨窗口拖拽分享
@@ -346,8 +375,8 @@ Copyright 2026 lujinxin.
 #### 手势与应用排除
 
 - **四指手势**：四指捏合进入工作区，四指张开退出；默认开启，可独立于状态栏手势开关。
-- **游戏屏蔽**：默认开启，系统识别的游戏处于前台或任一小窗中时，暂停四指手势。
-- **应用黑名单**：通过应用图标和名称选择，右侧勾选；所选应用或其系统分身处于前台或小窗中时，暂停四指手势。黑名单默认为空。
+- **游戏屏蔽**　默认开启。系统识别的游戏出现在主窗口、小窗或上方「应用」页时，暂停四指手势。
+- **应用黑名单**　勾选应用后，只要该应用或其系统分身在主窗口、小窗或上方「应用」页可见，就会暂停四指手势。黑名单默认为空。
 
 这些排除设置仅影响四指手势，其他工作区入口仍可使用。
 
@@ -361,13 +390,13 @@ Copyright 2026 lujinxin.
 
 #### 控制区视频
 
-控制区包含「任务」「功能」「视频」和「应用音量」四页，可自动识别并接入支持的悬浮视频小窗，播放仍由来源应用负责。接入来源包括系统画中画（PiP）和符合条件的应用自带视频悬浮窗；厂商自由小窗和安全/受保护视频不属于通用支持范围。
+「视频」页可自动接入系统画中画（PiP）和符合条件的应用自带视频悬浮窗，播放仍由来源应用负责。厂商自由小窗和安全/受保护视频不属于通用支持范围。
 
 1. 先在来源应用中播放视频，并开启系统画中画或应用自己的悬浮小窗。
 2. 打开工作区。开启「自动捕获视频小窗」时，支持的悬浮小窗会自动接入「视频」页。
 3. 在控制区左右滑动，切换<strong>“功能”</strong>页与<strong>“视频”</strong>页。如果小窗仍在外部，可点击功能页的视频快捷按钮，或在视频页点击<strong>“在此显示视频”</strong>。
 
-轻点已接入的视频可显示紧凑的玻璃控制按钮，短暂延迟后自动隐藏。
+轻点视频即可显示或隐藏播放按钮和进度条。控件会在短暂停留后自动淡出，淡出期间再次轻点画面可立即调出控件。
 
 | 控件 | 行为 |
 |------|------|
@@ -389,21 +418,41 @@ Copyright 2026 lujinxin.
 
 在 LSPosed 的 NeXtep 作用域中勾选哔哩哔哩（`tv.danmaku.bili`），然后重新启动哔哩哔哩。接入视频页时，NeXtep 会根据视频区大小尝试提高哔哩哔哩自带小窗的渲染分辨率，释放时恢复原尺寸。未勾选或播放器无法调整视频尺寸时，继续使用原有的整窗缩放。此项增强不改变片源画质设置，也不影响系统画中画或其他应用。
 
-#### 应用独立音量
+#### 上方应用
 
-从「视频」页向左滑动进入「应用音量」页，显示正在播放音频或视频的应用，每个应用图标上方配有液态玻璃风格的竖向音量滑块。
+1. 在主窗口打开应用或横屏游戏，从控制区的「视频」页向左滑动进入「应用」页。
+2. 确认页面显示的应用名称，点击「在此显示应用」。应用会移至上方，你可以直接在画面内点击、滑动或使用多点触控。
+3. 要切换控制区页面，从画面底部的短横条或画面外的留白处左右滑动。切回「应用」页可继续操作。
+4. 点击画面右上角的「…」，选择「返回主窗」或「移入后台」。
+
+上方应用不占用侧栏的三个小窗。锁屏时暂停画面输出，解锁后恢复。退出工作区时，上方应用会移入后台。部分应用或游戏在切换显示区域时可能重新加载。
+
+#### 应用音量
+
+从「应用」页向左滑动进入「应用音量」页。系统媒体总音量滑杆固定在应用滑杆左侧，即使没有应用播放媒体也可调节。播放应用较多时，左右滑动可浏览各应用的音量滑杆。
 
 | 控件 | 行为 |
 |------|------|
-| 应用音量 | 上下拖动滑块，独立调节对应应用的音量（0%–100%）。 |
+| 系统总音量 | 上下拖动调节系统媒体音量，点击下方图标静音或恢复。使用手机音量键调整媒体音量时，滑杆同步更新。 |
+| 应用音量 | 上下拖动滑杆，独立调节对应应用的音量（0%–100%）。 |
 | 静音/恢复 | 点击应用图标静音，再次点击恢复上次的非零音量。 |
 | 应用分身 | 应用本体和系统分身分别显示并独立调节。 |
 
-功能可用性取决于播放器对 Android 独立播放器音量控制的兼容性，系统媒体总音量仍然有效。
+独立调节需要播放器支持。每个应用的实际音量仍受系统媒体总音量限制。
+
+#### 修复横幅通知
+
+如果收到消息时有提示音、通知中心也有记录，但屏幕上方没有横幅，可打开「高级 → 运行与诊断 → 横幅通知」查看系统横幅总开关的状态。
+
+- **已关闭**　点击「修复」，再点击「开启」。确认后，NeXtep 会开启所有应用共用的系统横幅开关，并重新读取状态，确认设置已生效。
+- **已开启**　可点击「检查」重新读取状态。若某个应用仍不显示横幅，请检查该应用的通知权限、通知类别和系统勿扰模式。
+- **无法连接系统界面**　请确认已在 LSPosed 中为 NeXtep 勾选系统界面（SystemUI），然后重启设备。
+
+修复只调整横幅显示，不影响消息送达，也不会修改各应用的通知权限、通知类别和系统勿扰设置。
 
 #### 能耗监测与运行开销
 
-在**“高级 → 运行与诊断 → 能耗监测”**中查看实时读数，并可复制监测报告。
+在<strong>“高级 → 运行与诊断 → 能耗监测”</strong>中查看实时读数，并可复制监测报告。
 
 | 读数分组 | 包含信息 |
 |----------|----------|
@@ -434,16 +483,17 @@ Copyright 2026 lujinxin.
 #### 设置、语言与更新
 
 - **设置/高级/关于**：通过底部导航切换工作区设置、运行诊断与外部调用命令、项目信息；设置界面跟随系统浅色/深色主题，底部导航提供液态玻璃效果。
-- **高级页分组**：将**“运行与诊断”**和**“Shell 命令”**分开，分别提供能耗监测、命令使用前提、复制按钮及配置步骤。
+- **高级页分组**　「运行与诊断」提供能耗监测和横幅通知修复。「Shell 命令」提供命令使用前提、复制按钮及配置步骤。
 - **语言选择**：应用与工作区可跟随系统，或手动选择**简体中文、繁体中文、英语、日语、韩语**。
 - **设置快捷入口**：点击工作区控制区的齿轮按钮打开 NeXtep 设置，并保持小窗模式。
-- **关于页面**　查看当前版本、检查更新、阅读开源协议与致谢名单。下载更新、打开发布页或查看源码时优先使用默认浏览器，找不到时由系统选择可打开链接的应用。
+- **关于页面**　查看当前版本、检查更新、阅读开源协议与致谢名单。在「开源项目致谢」中可查看各项目的用途和许可证，点击条目即可打开对应的 GitHub 仓库。外部链接优先使用默认浏览器打开。
 - **更新下载**：查看可用版本的更新说明，通过浏览器下载 APK，下载后手动安装。
 
 ### 使用要求
 
-- **一加 PLK110**：此前已在 **Android 16 / API 36、ColorOS 16** 上验证，近期部分真机验证使用 **Android 17 / API 37、ColorOS 17**。APK 最低安装版本为 API 35，不代表适配所有达到此 API 等级的设备。
-- 与已适配设备相匹配的 **ColorOS 16 / 17** 系统版本。
+- **一加 PLK110**：此前已在 **Android 16 / API 36、ColorOS 16** 上验证，近期部分真机验证使用 **Android 17 / API 37、ColorOS 17**。
+- APK 最低可安装在 **Android 14 / API 34** 上。Android 14 和 Android 15 的适配仍处于实验阶段。GPU 功耗读数需要 Android 15 或更高版本以及设备支持。
+- 使用已适配的系统版本和桌面。主要适配 **ColorOS 16 / 17**，小米 HyperOS 和荣耀 MagicOS 桌面为实验性支持。
 - **KernelSU** 或其他兼容的 Root 方案。
 - **Zygisk 和 LSPosed**，并支持新版 libxposed API。
 - 在 LSPosed 中勾选内置[作用域列表](https://github.com/lujinxin/NeXtep/blob/main/app/src/main/resources/META-INF/xposed/scope.list)中适用于当前设备的系统组件，包括 SystemUI、系统框架、桌面、应用分身服务和负一屏。
@@ -458,21 +508,21 @@ Copyright 2026 lujinxin.
 2. 将 APK 安装到目标设备。
 3. 在 LSPosed 中为内置作用域列表中适用于当前设备的系统组件启用 NeXtep。哔哩哔哩是可选作用域。
 4. 重启设备。
-5. 打开 NeXtep 的**“设置”**页，配置工作区并添加控制中心入口。
+5. 打开 NeXtep 的<strong>“设置”</strong>页，配置工作区并添加控制中心入口。
 
 ### 打开与关闭工作区
 
 启用模块并重启设备后，在解锁状态下，可通过以下入口操作：
 
 - **状态栏手势**：从屏幕右上角的状态栏区域水平向左滑动；向下滑动仍按系统原有方式打开通知栏或控制中心。此手势默认开启，可独立关闭。
-- **四指手势**：捏合进入、张开退出；独立开关、游戏屏蔽与应用黑名单均可在**“设置”**页配置。
-- **控制中心开关**：在 NeXtep 设置页的**“控制中心入口”**一行点击**“添加”**并确认，随后下拉控制中心，点击 **NeXtep** 开关切换工作区状态。应用内添加失败时，可在控制中心编辑页面手动添加。
-- **外部命令**：在**“高级”**页复制命令，配置到手势、快捷操作、自动化或终端工具中，具体见下文。
+- **四指手势**：捏合进入、张开退出；独立开关、游戏屏蔽与应用黑名单均可在<strong>“设置”</strong>页配置。
+- **控制中心开关**：在 NeXtep 设置页的<strong>“控制中心入口”</strong>一行点击<strong>“添加”</strong>并确认，随后下拉控制中心，点击 **NeXtep** 开关切换工作区状态。应用内添加失败时，可在控制中心编辑页面手动添加。
+- **外部命令**：在<strong>“高级”</strong>页复制命令，配置到手势、快捷操作、自动化或终端工具中，具体见下文。
 - **退出按钮**：点击工作区控制区的退出按钮，返回全屏模式。
 
 #### 外部调用命令
 
-**“高级”**页提供进入、退出小窗模式及查询状态的命令和复制按钮。请先启用模块并重启设备；进入和退出命令需在**手机解锁后，以 Root 权限执行**。
+<strong>“高级”</strong>页提供进入、退出小窗模式及查询状态的命令和复制按钮。请先启用模块并重启设备；进入和退出命令需在**手机解锁后，以 Root 权限执行**。
 
 进入小窗模式：
 
@@ -502,7 +552,7 @@ settings get global nextep_workspace_active_v1
 |--------|--------|------|
 | 状态栏触发手势 | 开启 | 控制右上角水平滑动手势；关闭后仍可使用控制中心开关。 |
 | 四指手势 | 开启 | 四指捏合进入，四指张开退出。 |
-| 游戏中屏蔽手势 | 开启 | 系统识别的游戏处于前台或小窗时暂停四指手势，应用黑名单可单独配置。 |
+| 游戏中屏蔽手势 | 开启 | 当系统识别的游戏在主窗口、小窗或上方「应用」页可见时，暂停四指手势。应用黑名单可单独配置。 |
 | 小窗 App 横滑退到后台 | 开启 | 控制向外侧滑动移入后台；关闭后仍可拖到控制区移入后台。 |
 | 顶栏切换时缩小主窗应用到小窗 | 关闭 | 从顶栏切换应用时，将原主窗口应用移入空小窗，没有空位时移入后台。 |
 | 自动捕获视频小窗 | 开启 | 自动在视频页显示支持的悬浮视频小窗，关闭后可手动捕获。 |
@@ -512,7 +562,7 @@ settings get global nextep_workspace_active_v1
 
 ### 项目架构
 
-下图展示普通 APK 与经 LSPosed 接入的 SystemUI、原生桌面、负一屏、应用分身和 system_server 之间的协作。图中区分主窗口呈现与三个实时小窗，并标注配置读取、变更通知及共享状态链路。兼容性 Hook 分别进行保护，在目标不可用时跳过对应处理。
+下图展示 NeXtep 应用与经 LSPosed 接入的 SystemUI、原生桌面、负一屏、应用分身和 system_server 之间的协作。SystemUI 管理主窗口、三个实时小窗及五页控制区。上方「应用」页使用独立的虚拟显示来承载应用任务，「视频」页接入来源应用的悬浮播放窗口。横幅通知的检查和手动修复通过受签名权限保护的请求交给 SystemUI 处理。
 
 [架构说明](https://github.com/lujinxin/NeXtep/blob/main/docs/ARCHITECTURE.md) · [交互式架构图（下载 HTML 后打开）](https://github.com/lujinxin/NeXtep/blob/main/docs/architecture/nextep-architecture.html) · [图源 JSON](https://github.com/lujinxin/NeXtep/blob/main/docs/architecture/nextep-architecture.json)
 
