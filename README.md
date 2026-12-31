@@ -32,7 +32,7 @@
 
 The project primarily targets **OnePlus PLK110**, previously verified on **Android 16 / ColorOS 16**. Recent feature and compatibility testing is based on **Android 17 / ColorOS 17**. It relies on private Android and ColorOS behavior, so **other devices, ROM versions, and vendor launchers require adaptation**.
 
-**Stable release 2.3.2** · Follow the [beta branch](https://github.com/lujinxin/NeXtep/tree/beta) for development builds.
+**Stable release 2.3.3** · Follow the [beta branch](https://github.com/lujinxin/NeXtep/tree/beta) for development builds.
 
 [Download and release notes](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [Demo video on Bilibili](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
@@ -151,11 +151,14 @@ Swipe left from **App** to open **App volume**. The system media volume slider s
 | Control | Behavior |
 |---------|----------|
 | System volume | Drag the slider to adjust media volume. Tap the icon below to mute or restore it. The slider follows media volume changes made with the phone's volume keys. |
-| Adjust app volume | Drag the slider up or down to set the app's volume from 0% to 100%. |
-| Mute / restore | Tap an app icon to mute it or restore its last nonzero volume. |
+| App volume | The unnumbered slider sets the volume for the whole app (0%–100%). The setting follows the app into the background and applies to new players. |
+| Numbered sliders | When an app has several players running at once, adjust each one independently as a percentage of the app volume. |
+| Mute / restore | Tap the icon below a slider to mute the app or an individual player. Tap again to restore that slider's last nonzero level. |
 | Cloned apps | The original app and its system clones have separate volume controls. |
 
-Individual adjustment requires a compatible player. The system media volume limits the output of every app.
+Numbers identify players independently of window position. When a player is released, its individual setting expires. Windows that share a single player share its volume control.
+
+System media volume limits the output of every app. A dash means adjustment is unavailable. An asterisk beside the percentage means at least one player does not support adjustment. A yellow exclamation mark indicates that a change may not have taken full effect. Tap it to retry.
 
 #### Repair notification banners
 
@@ -315,7 +318,7 @@ Copyright 2026 lujinxin.
 
 本项目主要适配**一加 PLK110**，此前已在 **Android 16 / ColorOS 16** 上验证，近期功能与兼容性验证基于 **Android 17 / ColorOS 17**。项目依赖 Android 和 ColorOS 的私有行为，因此**其他设备、系统版本和厂商桌面需要经过适配**。
 
-**正式版 2.3.2** · 测试版源码位于 [beta 分支](https://github.com/lujinxin/NeXtep/tree/beta)。
+**正式版 2.3.3** · 测试版源码位于 [beta 分支](https://github.com/lujinxin/NeXtep/tree/beta)。
 
 [下载与更新记录](https://github.com/Xposed-Modules-Repo/io.github.lujinxin.nextep/releases) · [哔哩哔哩演示视频](https://www.bilibili.com/video/BV1iKHj6fEtL)
 
@@ -434,11 +437,14 @@ Copyright 2026 lujinxin.
 | 控件 | 行为 |
 |------|------|
 | 系统总音量 | 上下拖动调节系统媒体音量，点击下方图标静音或恢复。使用手机音量键调整媒体音量时，滑杆同步更新。 |
-| 应用音量 | 上下拖动滑杆，独立调节对应应用的音量（0%–100%）。 |
-| 静音/恢复 | 点击应用图标静音，再次点击恢复上次的非零音量。 |
+| 应用音量 | 无编号的滑杆控制整个应用（0%–100%）。应用切到后台或更换播放器后仍沿用此设置。 |
+| 编号滑杆 | 同一应用有多路播放器同时播放时，每一路可单独调节。编号滑杆的百分比以应用音量为基准。 |
+| 静音/恢复 | 点击滑杆下方的图标，静音整个应用或单路播放器。再次点击恢复该滑杆上次的非零音量。 |
 | 应用分身 | 应用本体和系统分身分别显示并独立调节。 |
 
-独立调节需要播放器支持。每个应用的实际音量仍受系统媒体总音量限制。
+编号跟随播放器，与窗口位置无关。播放器释放后，对应的单路设置随之清除。如果两个窗口共用一个播放器，只能一起调节。
+
+实际音量仍受系统媒体总音量限制。滑杆显示「—」表示无法调节，百分比旁的星号表示有播放器不支持调节。黄色感叹号表示设置可能未完全生效，轻点感叹号可重试。
 
 #### 修复横幅通知
 
